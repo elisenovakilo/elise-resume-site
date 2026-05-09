@@ -1,0 +1,175 @@
+:root {
+  --bg: #f7f5ef;
+  --card: #fffdf9;
+  --ink: #1d1d1b;
+  --muted: #57564f;
+  --line: #ddd5c8;
+  --accent: #1f6f8b;
+  --accent-soft: #e6f2f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 14% 8%, #f1e6c8 0%, transparent 35%),
+    radial-gradient(circle at 82% 0%, #d8ebf2 0%, transparent 35%),
+    var(--bg);
+  line-height: 1.45;
+}
+
+.page {
+  min-height: 100dvh;
+  padding: 2rem 1rem;
+  position: relative;
+}
+
+.bg-orb {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(40px);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.bg-orb-1 {
+  width: 260px;
+  height: 260px;
+  background: #f4bd75;
+  top: -80px;
+  left: -80px;
+}
+
+.bg-orb-2 {
+  width: 320px;
+  height: 320px;
+  background: #8cc3d8;
+  bottom: -120px;
+  right: -120px;
+}
+
+.resume-card {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 14px 40px rgba(34, 34, 34, 0.08);
+  animation: liftIn 450ms ease-out;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.01em;
+}
+
+h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.35rem;
+  font-size: 1.2rem;
+  border-bottom: 2px solid var(--line);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+h3 {
+  margin-top: 1.35rem;
+  margin-bottom: 0.35rem;
+  font-size: 1.03rem;
+}
+
+p,
+li {
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+ul {
+  margin-top: 0.45rem;
+  padding-left: 1.1rem;
+}
+
+li + li {
+  margin-top: 0.38rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1.4px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  background: var(--accent-soft);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1.2rem 0;
+}
+
+@keyframes liftIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 680px) {
+  .resume-card {
+    padding: 1.25rem;
+    border-radius: 12px;
+  }
+
+  p,
+  li {
+    font-size: 0.98rem;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .bg-orb {
+    display: none;
+  }
+
+  .resume-card {
+    box-shadow: none;
+    border: 0;
+    max-width: 100%;
+    padding: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

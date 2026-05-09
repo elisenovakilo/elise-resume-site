@@ -1,0 +1,11 @@
+title: Elise Kidd Resume
+description: Resume site for Elise Kidd
+markdown: kramdown
+theme: null
+plugins:
+  - jekyll-seo-tag
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
